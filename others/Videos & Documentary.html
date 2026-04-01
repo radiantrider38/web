@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visuals | Abdul Muhit Razin</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        :root {
+            --accent: #0EA5E9; /* Blue Accent for Videos */
+            --accent-glow: rgba(14, 165, 233, 0.18);
+            --accent-dim: rgba(14, 165, 233, 0.08);
+        }
+
+        .video-hero {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+            margin-bottom: 100px;
+            align-items: center;
+        }
+
+        .video-frame-outer {
+            background: var(--card-bg);
+            padding: 16px;
+            border-radius: 40px;
+            box-shadow: var(--shadow-card);
+            transition: all 0.5s var(--ease);
+        }
+        .video-frame-inner {
+            background: var(--surface);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow-pressed);
+            aspect-ratio: 16/9;
+            position: relative;
+        }
+        .video-frame-inner iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .v-card {
+            background: var(--card-bg);
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            transition: all 0.5s var(--ease);
+            display: flex;
+            flex-direction: column;
+        }
+        .v-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .v-thumb {
+            aspect-ratio: 16/9;
+            background: var(--surface);
+            box-shadow: inset 5px 5px 10px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        .v-thumb iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            pointer-events: none; /* Only play on active click shield */
+        }
+        .v-info {
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .v-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            color: var(--muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .play-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: var(--shadow-btn);
+            transition: all 0.3s var(--ease);
+        }
+        .v-card:hover .play-btn {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-btn-hover);
+        }
+
+        .click-shield {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            cursor: pointer;
+            background: rgba(14, 165, 233, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.3s;
+        }
+        .click-shield i {
+            font-size: 48px;
+            color: white;
+            opacity: 0.8;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .click-shield:hover {
+            background: rgba(14, 165, 233, 0.1);
+        }
+        .v-card.active .click-shield {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .v-card.active .v-thumb iframe {
+            pointer-events: auto;
+        }
+
+        @media (max-width: 1024px) {
+            .video-hero { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="blob-bg">
+        <div class="blob blob-1" style="background: rgba(14, 165, 233, 0.08);"></div>
+        <div class="blob blob-2" style="background: rgba(124, 58, 237, 0.07);"></div>
+        <div class="blob blob-3" style="background: rgba(14, 165, 233, 0.07);"></div>
+        <div class="blob blob-4" style="background: rgba(16, 185, 129, 0.06);"></div>
+    </div>
+    <div class="grain-overlay"></div>
+
+    <div id="clay-cursor"></div>
+    <div id="clay-cursor-ring"></div>
+
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="../index.html" class="nav-logo">RS.</a>
+            <div class="nav-links">
+                <a href="../index.html" class="nav-item"><i class="bi bi-arrow-left"></i> Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-wrap">
+        <header class="section-header">
+            <span class="eyebrow">Visual Narrative</span>
+            <h1 class="display-lg">Videos & <br><span class="clay-stroke">Documentary</span></h1>
+            <p class="body-text">Bridging the gap between raw reality and cinematic art. My focus is on high-impact motion storytelling and technical documentary production.</p>
+        </header>
+
+        <section class="video-hero">
+            <div class="video-frame-outer">
+                <div class="video-frame-inner">
+                    <iframe src="https://player.vimeo.com/video/1172109204?title=0&byline=0&portrait=0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                </div>
+            </div>
+            <div class="hero-description">
+                 <div style="display:flex; align-items:center; gap:12px; font-family:'DM Mono', monospace; font-size:10px; color:var(--accent); text-transform:uppercase; margin-bottom: 24px;">
+                    <span style="width:8px; height:8px; background:var(--accent); border-radius:50%; box-shadow: 0 0 10px var(--accent);"></span>
+                    Creative Vision // 2024
+                </div>
+                <h2 class="display-md" style="font-size: 42px; margin-bottom: 24px;">The Art of Motion Narrative</h2>
+                <p class="body-text">Passionate about high-fidelity documentary and technical motion design. I specialize in cinematic sequences that define brand identity through movement.</p>
+            </div>
+        </section>
+
+        <header class="section-header">
+            <span class="eyebrow">Featured Work</span>
+            <h2 class="display-md">Node Sequence</h2>
+        </header>
+
+        <div class="video-frame-outer" style="margin-bottom: 120px; border-radius: 48px;">
+            <div class="video-frame-inner" style="border-radius: 36px;">
+                <iframe src="https://player.vimeo.com/video/1173550572?title=0&byline=0&portrait=0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <header class="section-header">
+            <span class="eyebrow">Gallery</span>
+            <h2 class="display-md">Visual Archive</h2>
+        </header>
+
+        <div class="video-grid" id="videoGrid"></div>
+
+        <footer style="margin-top: 100px; padding: 40px 0; border-top: 1px solid rgba(14, 165, 233, 0.1); text-align: center;">
+            <p style="font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 2px;">© 2024 RS_STUDIO // MOTION ARCHIVE</p>
+            <a href="../index.html" class="nav-item" style="display: inline-block; margin-top: 20px; text-decoration: none;">RETURN TO PORTFOLIO</a>
+        </footer>
+    </main>
+
+    <script src="../scripts.js"></script>
+    <script>
+        const videoIds = [
+            '1172106520', '1172106352', '1172106299', 
+            '1172106067', '1172105159', '1172105095', 
+            '1172104996', '1172104845', '1172104958'
+        ];
+
+        const grid = document.getElementById('videoGrid');
+        videoIds.forEach((id) => {
+            const card = document.createElement('div');
+            card.className = 'v-card';
+            card.innerHTML = `
+                <div class="v-thumb">
+                    <div class="click-shield"><i class="bi bi-play-circle"></i></div>
+                    <iframe src="https://player.vimeo.com/video/${id}?background=1&autoplay=0&loop=1&muted=1" allow="autoplay; fullscreen"></iframe>
+                </div>
+                <div class="v-info">
+                    <span class="v-label">NODE_${id.slice(-4)}</span>
+                    <div class="play-btn"><i class="bi bi-play-fill"></i></div>
+                </div>
+            `;
+            
+            card.querySelector('.click-shield').addEventListener('click', function() {
+                card.classList.add('active');
+                card.querySelector('iframe').src = `https://player.vimeo.com/video/${id}?autoplay=1`;
+            });
+            grid.appendChild(card);
+        });
+    </script>
+</body>
+</html>

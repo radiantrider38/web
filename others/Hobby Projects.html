@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECTS | Inquisitive Mind</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        :root {
+            --accent: #F59E0B; /* Amber Accent for Projects */
+            --accent-glow: rgba(245, 158, 11, 0.18);
+            --accent-dim: rgba(245, 158, 11, 0.08);
+        }
+
+        .projects-header {
+            margin-bottom: 80px;
+        }
+
+        .p-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        .p-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            padding: 40px;
+            border-radius: 32px;
+            box-shadow: var(--shadow-card);
+            transition: all 0.5s var(--ease);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .p-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .p-icon-orb {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #FCD34D, #F59E0B);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow-btn);
+            transition: transform 0.4s var(--ease);
+        }
+
+        .p-card:hover .p-icon-orb {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .p-title {
+            font-family: 'Nunito', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--fg);
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .p-desc {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--muted);
+            margin-bottom: 32px;
+            flex-grow: 1;
+        }
+
+        .p-link {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .p-link i {
+            transition: transform 0.3s var(--ease);
+        }
+
+        .p-card:hover .p-link i {
+            transform: translateX(5px);
+        }
+
+        /* Card background decorative ghost text */
+        .p-ghost {
+            position: absolute;
+            bottom: -15px;
+            right: -10px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 80px;
+            font-weight: 900;
+            color: rgba(245, 158, 11, 0.03);
+            pointer-events: none;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="blob-bg">
+        <div class="blob blob-1" style="background: rgba(245, 158, 11, 0.08);"></div>
+        <div class="blob blob-2" style="background: rgba(124, 58, 237, 0.07);"></div>
+        <div class="blob blob-3" style="background: rgba(14, 165, 233, 0.07);"></div>
+        <div class="blob blob-4" style="background: rgba(245, 158, 11, 0.06);"></div>
+    </div>
+    <div class="grain-overlay"></div>
+
+    <div id="clay-cursor"></div>
+    <div id="clay-cursor-ring"></div>
+
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="../index.html" class="nav-logo">RS.</a>
+            <div class="nav-links">
+                <a href="../index.html" class="nav-item"><i class="bi bi-arrow-left"></i> Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-wrap">
+        <header class="section-header">
+            <span class="eyebrow">Creative Sandbox</span>
+            <h1 class="display-lg">Inquisitive <br><span class="clay-stroke">Mind Projects</span></h1>
+            <p class="body-text">A playground where curiosity drives development. From technical utilities to psychological explorations and historical archives.</p>
+        </header>
+
+        <div class="p-grid">
+            <a href="http://rajin.work.gd/" class="p-card" target="_blank">
+                <div class="p-icon-orb"><i class="bi bi-plugin"></i></div>
+                <h3 class="p-title">Network Hub</h3>
+                <p class="p-desc">A personalized workspace and domain hub designed for efficient navigation and project hosting management.</p>
+                <div class="p-link">Connect Now <i class="bi bi-arrow-right"></i></div>
+                <div class="p-ghost">HUB</div>
+            </a>
+
+            <a href="https://radiantrider38.github.io/imageBin38/" class="p-card" target="_blank">
+                <div class="p-icon-orb"><i class="bi bi-aspect-ratio"></i></div>
+                <h3 class="p-title">Image Utility</h3>
+                <p class="p-desc">A high-performance utility for bulk image processing. Effortlessly change dimensions and switch formats with precision.</p>
+                <div class="p-link">Launch Utility <i class="bi bi-arrow-right"></i></div>
+                <div class="p-ghost">IMG</div>
+            </a>
+
+            <a href="https://radiantrider38.github.io/pi" class="p-card" target="_blank">
+                <div class="p-icon-orb"><i class="bi bi-pie-chart-fill"></i></div>
+                <h3 class="p-title">Pie Visualize</h3>
+                <p class="p-desc">An interactive data visualization tool that breathes life into abstract numbers with aesthetic presentation.</p>
+                <div class="p-link">Visualize <i class="bi bi-arrow-right"></i></div>
+                <div class="p-ghost">DATA</div>
+            </a>
+
+            <a href="https://radiantrider38.github.io/wattest" class="p-card" target="_blank">
+                <div class="p-icon-orb"><i class="bi bi-brain-fill"></i></div>
+                <h3 class="p-title">WAT Test</h3>
+                <p class="p-desc">A psychological exploration tool based on Word Association principles to gain insights into cognitive patterns.</p>
+                <div class="p-link">Start Test <i class="bi bi-arrow-right"></i></div>
+                <div class="p-ghost">MIND</div>
+            </a>
+
+            <a href="https://radiantrider38.github.io/movie" class="p-card" target="_blank">
+                <div class="p-icon-orb"><i class="bi bi-film"></i></div>
+                <h3 class="p-title">Movie Archive</h3>
+                <p class="p-desc">A curated vault of cinematic experiences filtered through a lens of critical acclaim and hidden gems.</p>
+                <div class="p-link">Browse Vault <i class="bi bi-arrow-right"></i></div>
+                <div class="p-ghost">CINE</div>
+            </a>
+
+            <a href="https://radiantrider38.github.io/bdr" class="p-card" target="_blank">
+                <div class="p-icon-orb"><i class="bi bi-search-heart"></i></div>
+                <h3 class="p-title">Truth Seeking</h3>
+                <p class="p-desc">An investigative digital showcase documenting critical historical events with a focus on deep inquiry and truth.</p>
+                <div class="p-link">Explore Archive <i class="bi bi-arrow-right"></i></div>
+                <div class="p-ghost">FILE</div>
+            </a>
+
+            <a href="https://radiantrider38.github.io/iqdemo" class="p-card" target="_blank">
+                <div class="p-icon-orb"><i class="bi bi-lightbulb-fill"></i></div>
+                <h3 class="p-title">ISSB IQ Demo</h3>
+                <p class="p-desc">A training simulation designed for cognitive aptitude, featuring time-bound logic and reasoning puzzles.</p>
+                <div class="p-link">Begin Demo <i class="bi bi-arrow-right"></i></div>
+                <div class="p-ghost">IQ</div>
+            </a>
+        </div>
+
+        <footer style="margin-top: 100px; padding: 40px 0; border-top: 1px solid rgba(245, 158, 11, 0.1); text-align: center;">
+            <p style="font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 2px;">© 2024 RS_SANDBOX // HOBBY PROJECTS</p>
+            <a href="../index.html" class="nav-item" style="display: inline-block; margin-top: 20px; text-decoration: none;">RETURN TO PORTFOLIO</a>
+        </footer>
+    </main>
+
+    <script src="../scripts.js"></script>
+</body>
+</html>

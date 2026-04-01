@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VISUAL ARCHIVE | Pure Black</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        :root {
+            --accent: #10B981; /* Emerald Accent for Designs */
+            --accent-glow: rgba(16, 185, 129, 0.18);
+            --accent-dim: rgba(16, 185, 129, 0.08);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .art-card {
+            background: var(--card-bg);
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            transition: all 0.5s var(--ease);
+            position: relative;
+        }
+
+        .art-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .art-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s var(--ease);
+            opacity: 0.9;
+        }
+
+        .art-card:hover img {
+            transform: scale(1.08);
+            opacity: 1;
+        }
+
+        .wide { grid-column: span 6; aspect-ratio: 16/10; }
+        .tall { grid-column: span 4; aspect-ratio: 1/1.3; }
+
+        @media (max-width: 900px) {
+            .wide, .tall { grid-column: span 12; }
+        }
+
+        .art-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(16, 185, 129, 0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.4s var(--ease);
+            pointer-events: none;
+        }
+        .art-card:hover .art-overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="blob-bg">
+        <div class="blob blob-1" style="background: rgba(16, 185, 129, 0.08);"></div>
+        <div class="blob blob-2" style="background: rgba(124, 58, 237, 0.07);"></div>
+        <div class="blob blob-3" style="background: rgba(16, 185, 129, 0.07);"></div>
+        <div class="blob blob-4" style="background: rgba(14, 165, 233, 0.06);"></div>
+    </div>
+    <div class="grain-overlay"></div>
+
+    <div id="clay-cursor"></div>
+    <div id="clay-cursor-ring"></div>
+
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="../index.html" class="nav-logo">RS.</a>
+            <div class="nav-links">
+                <a href="../index.html" class="nav-item"><i class="bi bi-arrow-left"></i> Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-wrap">
+        <header class="section-header">
+            <span class="eyebrow">Visual Archive</span>
+            <h1 class="display-lg">Design & <br><span class="clay-stroke">Illustrations</span></h1>
+            <p class="body-text">A fusion of aesthetic precision and conceptual depth. This gallery documents my journey through technical landscapes and character portraits.</p>
+        </header>
+
+        <span class="eyebrow">01 // Landscapes</span>
+        <div class="gallery-grid">
+            <div class="art-card wide"><div class="art-overlay"></div><img src="land1.png" alt="Landscape 1"></div>
+            <div class="art-card wide"><div class="art-overlay"></div><img src="land2.png" alt="Landscape 2"></div>
+            <div class="art-card wide"><div class="art-overlay"></div><img src="land3.png" alt="Landscape 3"></div>
+            <div class="art-card wide"><div class="art-overlay"></div><img src="form.png" alt="Forms"></div>
+        </div>
+
+        <header class="section-header" style="margin-top: 100px;">
+            <span class="eyebrow">02 // Portraits</span>
+        </header>
+        <div class="gallery-grid" style="margin-bottom: 80px;">
+            <div class="art-card tall"><div class="art-overlay"></div><img src="port1.png" alt="Portrait 1"></div>
+            <div class="art-card tall"><div class="art-overlay"></div><img src="port2.png" alt="Portrait 2"></div>
+            <div class="art-card tall"><div class="art-overlay"></div><img src="port3.png" alt="Portrait 3"></div>
+        </div>
+
+        <footer style="margin-top: 100px; padding: 40px 0; border-top: 1px solid rgba(16, 185, 129, 0.1); text-align: center;">
+            <p style="font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 2px;">© 2024 RS_STUDIO // VISUAL ARCHIVE</p>
+            <a href="../index.html" class="nav-item" style="display: inline-block; margin-top: 20px; text-decoration: none;">RETURN TO PORTFOLIO</a>
+        </footer>
+    </main>
+
+    <script src="../scripts.js"></script>
+</body>
+</html>

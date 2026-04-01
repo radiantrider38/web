@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shahi Voice 2024 | Publication Architecture</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        :root {
+            --accent: #DB2777; /* Pink Accent for Magazine */
+            --accent-glow: rgba(219, 39, 119, 0.18);
+            --accent-dim: rgba(219, 39, 119, 0.08);
+        }
+
+        .mag-stats {
+            display: flex;
+            justify-content: space-around;
+            gap: 24px;
+            margin: 60px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-orb {
+            width: 180px;
+            height: 180px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-card);
+            transition: all 0.5s var(--ease);
+            animation: clay-breathe 6s infinite ease-in-out;
+        }
+
+        .stat-orb:hover {
+            transform: scale(1.1) translateY(-10px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .stat-num {
+            font-family: 'Nunito', sans-serif;
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 8px;
+        }
+
+        .mag-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .gallery-item {
+            border-radius: 32px;
+            overflow: hidden;
+            background: var(--card-bg);
+            box-shadow: var(--shadow-card);
+            transition: all 0.5s var(--ease);
+            aspect-ratio: 1/1.4;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s var(--ease);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .embed-container {
+            width: 100%;
+            border-radius: 40px;
+            overflow: hidden;
+            background: var(--surface);
+            box-shadow: var(--shadow-pressed);
+            padding: 12px;
+            margin-top: 40px;
+            aspect-ratio: 16/9;
+        }
+
+        .embed-container iframe {
+            width: 100%;
+            height: 100%;
+            border-radius: 32px;
+            border: none;
+        }
+
+        @media (max-width: 768px) {
+            .stat-orb { width: 140px; height: 140px; }
+            .stat-num { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="blob-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+    </div>
+    <div class="grain-overlay"></div>
+
+    <div id="clay-cursor"></div>
+    <div id="clay-cursor-ring"></div>
+
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="../index.html" class="nav-logo">RS.</a>
+            <div class="nav-links">
+                <a href="../index.html" class="nav-item"><i class="bi bi-arrow-left"></i> Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-wrap">
+        <header class="section-header">
+            <span class="eyebrow">Editorial Architecture</span>
+            <h1 class="display-lg">Shahi <span class="clay-stroke">Voice</span></h1>
+            <p class="body-text">Representing the pinnacle of in-house publication at Rajshahi Cadet College. A 200+ page exploration of history, discipline, and creative excellence, managed entirely by the student graphics team.</p>
+        </header>
+
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="card-icon" style="background: linear-gradient(135deg, #F9A8D4, #DB2777);"><i class="bi bi-command"></i></div>
+                <h3 class="card-name">Coordination</h3>
+                <p class="card-desc">Acting as the central manager, I synchronized the efforts between our conceptual visionary team and technical layout artists, ensuring a cohesive architectural flow across 200+ pages.</p>
+            </div>
+            <div class="skill-card">
+                <div class="card-icon" style="background: linear-gradient(135deg, #F9A8D4, #DB2777);"><i class="bi bi-bounding-box"></i></div>
+                <h3 class="card-name">Architecture</h3>
+                <p class="card-desc">Pioneered the complex page setup protocols and grid systems that defined our biennial's look—balancing modern typography with traditional college prestige.</p>
+            </div>
+            <div class="skill-card">
+                <div class="card-icon" style="background: linear-gradient(135deg, #F9A8D4, #DB2777);"><i class="bi bi-shield-check"></i></div>
+                <h3 class="card-name">Management</h3>
+                <p class="card-desc">Led the Cadet Graphics Team in RCC's first-ever full internal production cycle, moving from external dependency to a 100% student-managed publication workflow.</p>
+            </div>
+        </div>
+
+        <div class="mag-stats">
+            <div class="stat-orb">
+                <span class="stat-num">200+</span>
+                <span class="stat-label">Pages</span>
+            </div>
+            <div class="stat-orb" style="animation-delay: -2s;">
+                <span class="stat-num">100%</span>
+                <span class="stat-label">Cadet Led</span>
+            </div>
+            <div class="stat-orb" style="animation-delay: -4s;">
+                <span class="stat-num">01st</span>
+                <span class="stat-label">In-House</span>
+            </div>
+        </div>
+
+        <header class="section-header" style="margin-top: 100px;">
+            <span class="eyebrow">Visual Preview</span>
+            <h2 class="display-md">Spread Samples</h2>
+        </header>
+
+        <div class="mag-gallery">
+            <div class="gallery-item"><img src="https://raw.githubusercontent.com/radiantrider38/Uploads/refs/heads/main/1.png" alt="Spread 1"></div>
+            <div class="gallery-item"><img src="https://raw.githubusercontent.com/radiantrider38/Uploads/refs/heads/main/2.png" alt="Spread 2"></div>
+            <div class="gallery-item"><img src="https://raw.githubusercontent.com/radiantrider38/Uploads/refs/heads/main/3.png" alt="Spread 3"></div>
+            <div class="gallery-item"><img src="https://raw.githubusercontent.com/radiantrider38/Uploads/refs/heads/main/4.png" alt="Spread 4"></div>
+            <div class="gallery-item"><img src="https://raw.githubusercontent.com/radiantrider38/Uploads/refs/heads/main/199.png" alt="Spread 5"></div>
+            <div class="gallery-item"><img src="https://raw.githubusercontent.com/radiantrider38/Uploads/refs/heads/main/200.png" alt="Spread 6"></div>
+        </div>
+
+        <header class="section-header" style="margin-top: 120px;">
+            <span class="eyebrow">Interactive Reader</span>
+            <h2 class="display-md">Full Publication View</h2>
+            <p class="body-text">Experience the complete editorial journey through our digital preview. Flip through the pages of Shahi Voice 2024.</p>
+        </header>
+
+        <div class="embed-container">
+            <iframe src="https://www.canva.com/design/DAHDi-1pFBs/__LGlmA_R3unZ0yfHRZX8w/view?embed" allowfullscreen></iframe>
+        </div>
+
+        <footer style="margin-top: 100px; padding: 40px 0; border-top: 1px solid rgba(219, 39, 119, 0.1); text-align: center;">
+            <p style="font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 2px;">© 2024 RS_LABS // SHAHI VOICE ARCHIVE</p>
+            <a href="../index.html" class="nav-item" style="display: inline-block; margin-top: 20px; text-decoration: none;">RETURN TO PORTFOLIO</a>
+        </footer>
+    </main>
+
+    <script src="../scripts.js"></script>
+</body>
+</html>
